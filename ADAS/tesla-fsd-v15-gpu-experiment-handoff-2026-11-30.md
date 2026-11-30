@@ -1,0 +1,153 @@
+# Reality View presentation and GPU inference handoff · November 30, 2026
+
+## Start here tomorrow
+
+The next deliverable is a **real, local CUDA inference run that synthesizes a new camera view**. Start with a pretrained model and a reproducible example. Prefer camera-conditioned MeanFlow, then flow matching. A non-driving scene or object is fine. The user wants a research shortlist before the run, generated outputs they can inspect, and periodic pushes to a **new public repository under LuThanhThien**. Training, quality evaluation, nuScenes integration and a company NPU port are outside this first experiment.
+
+- **Machine checked.** NVIDIA GeForce RTX 3050 Laptop GPU, 4 GiB VRAM. The current WSL environment exposes roughly 3.7 GiB host RAM and 1 GiB swap. Sequential model loading, fewer frames or a smaller model may be necessary. Distinguish a published hardware requirement from a successful local run.
+- **State at this export.** Model discovery has started. No new GPU inference output existed yet. Look for the experiment repository named `LuThanhThien/novel-view-flow-lab` under the sibling `code/` folder and on GitHub for work completed after this snapshot.
+- **Research leads.** FlashRender has authors’ code and pretrained camera-conditioned video MeanFlow weights. FlowR (ICCV 2025) is a multi-view flow-matching approach. GeodesicNVS (CVPR 2026) is another candidate. Check public weight access, memory and input requirements before choosing. The existing presentation video is an explanatory animation, separate from any learned-model inference output. [FlashRender](https://github.com/byeongjun-park/FlashRender) · [FlowR](https://arxiv.org/abs/2504.01647) · [GeodesicNVS](https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_GeodesicNVS_Probability_Density_Geodesic_Flow_Matching_for_Novel_View_Synthesis_CVPR_2026_paper.pdf)
+- **Presentation assets.** The Technical Breakdown now defines the ball’s position before the equations and shows local velocities alongside the whole-interval average. The local Part 3 diagram also exists as a seekable, 60-second MP4. It shows two slowed cycles and can be paused at 0:05 (conditioning), 0:11 (generation), 0:17 (playback) and 0:25 (feedback). Local paths are in the transcript. [Technical Breakdown](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/759890001/Tesla+FSD+v15+-+Technical+Breakdown) · [Experiment plan](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/760217613/Tesla+FSD+v15+-+Presentation+Plan#Experiment-plan)
+
+## Earlier history
+
+Read the [November 25–29 transcript and deck brief](tesla-fsd-v15-conversation-2026-11-29.md) and the [November 30 handoff from the other agent](tesla-fsd-v15-conversation-2026-11-30.md). The conversation below continues the presentation and GPU experiment thread through the request to save this handoff. It records user messages and final replies. Historical local paths open on the laptop.
+
+## November 30 conversation
+
+### User
+
+pull latest docs to see my today chat with another agent
+
+### Assistant
+
+Pulled `main` to `c200592` and read the [November 30 handoff](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-conversation-2026-11-30.md). Your local edits are intact.
+
+Today you finished the **v14 versus v15 display comparison** and the **Flow Matching introduction** in Confluence. You also collected two presentation clips: Reality View in traffic and an independent demo of a generated elevated viewpoint.
+
+**Resume with MeanFlow.** Put the two noise-to-car diagrams side by side, explain local versus average velocity, and show the one-network-call benchmark. Then connect that idea back to how Reality View uses shared camera features and the previous generated view. That’s the next section for the first presentable deck.
+
+### User
+
+https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/759890001/Tesla+FSD+v15+-+Technical+Breakdown#Velocity-Field thid part the ball image alone does not show actual velocity field though. field maening like the whole space right? from that what visualization can we add to explain velocity field?
+
+### Assistant
+
+Yes. **At a fixed time, a velocity field gives a velocity vector at every position in the space you’re modeling.** The hill illustration shows the velocities one ball experiences along its path. To show the *field*, freeze time and show what velocity the ball would have at other positions, too.
+
+I made a [slide-ready velocity field diagram](</mnt/c/users/user/documents/docs/CV/Velocity field at one instant.png>) to place directly after the hill image. The orange dot is the ball. Each arrow starts at a different possible position. Its direction shows which way the ball would move there, and its length shows how fast.
+
+**What to say while pointing at it:** “Freeze time. At the orange dot, the ball would move up and right. Put it in the upper-left corner at that same instant, and it would move down and right. All those arrows together show the velocity field.”
+
+Then bridge to Flow Matching in one sentence: **“Here, a position represents where the ball is. In Flow Matching, a position represents one possible image state, and its arrow tells us how the image would change over the next small step.”**
+
+### User
+
+open me that image
+
+### Assistant
+
+Opened the [velocity field diagram](</mnt/c/users/user/documents/docs/CV/Velocity field at one instant.png>) in your Windows image viewer.
+
+### User
+
+At constant velocity, x(t) = x(0) + vt. If the ball starts at zero, this simplifies to x(t) = vt.
+
+When velocity can vary with position and time, dx(t)/dt = v(x(t), t). we need to explain what is x
+
+### User
+
+stop
+
+### Assistant
+
+Stopped before making any changes to Confluence.
+
+### User
+
+ok now update agiain, i just update some part of the confluence page
+
+### Assistant
+
+Updated the [Velocity Field section](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/759890001/Tesla+FSD+v15+-+Technical+Breakdown#Velocity-Field) so it defines **x** before the first equation.
+
+> Let **x** denote the ball’s position. **x(0)** is its starting position, and **x(t)** is its position at time *t*. For example, **x(2) = 3 m** means the ball is at the 3-meter mark after 2 seconds.
+
+### User
+
+*Attached image — noise-to-car trajectory with four local velocity arrows.*
+
+for meanflow before the "MeanFlow" section iwant to use same image but draw the "average velocity" line start from x0 straight to x1
+
+### Assistant
+
+Added the diagram immediately before **“Why this leads to MeanFlow”** on the [Technical Breakdown page](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/759890001/Tesla+FSD+v15+-+Technical+Breakdown#Inference-%C2%B7-Follow-the-arrows-from-fresh-noise).
+
+The orange arrows show the **instantaneous velocities** along the curve. The new teal arrow goes straight from \(x_0\) to \(x_1\). Since the elapsed time is one unit, that displacement also represents the **average velocity**.
+
+[Open the updated diagram](</mnt/c/users/user/documents/docs/CV/MeanFlow figures/03 - Local and average velocity.png>)
+
+### User
+
+now to part3, i want u to Part 3: Tesla Reality View with Conditional MeanFlow draw similar image like the link mentioned in that section
+
+### User
+
+but make it animated like actual show the flow how reality view are created
+
+### User
+
+ok show me local just now
+
+### Assistant
+
+Opened the [Reality View animation](</mnt/c/users/user/documents/docs/ADAS/Reality View - conditional MeanFlow.gif>) in Microsoft Edge. It loops through two chunks so you can see how the previous view gets noise, camera features guide generation, and the eight new frames play before the output feeds the next cycle. Playback is slowed for the presentation.
+
+### User
+
+can we make a kind of video so i can like go back to the position of it's going fastrr than my saying
+
+### Assistant
+
+Opened the [60-second Reality View video](</mnt/c/users/user/documents/docs/ADAS/Reality View - conditional MeanFlow.mp4>) in Edge. Click **Pause** whenever you want to explain a frame, or drag the timeline back to any stage.
+
+| Time | Stage |
+|---|---|
+| 0:00 | Add noise to the previous view |
+| 0:05 | Bring in the camera features |
+| 0:11 | Generate the next view |
+| 0:17 | Play the eight generated frames |
+| 0:25 | Feed the output into the next cycle |
+
+The second cycle starts at **0:30**, so you can show how one chunk becomes the starting point for the next.
+
+### User
+
+open me folder with that video
+
+### Assistant
+
+Opened the **ADAS** folder in Windows Explorer with [Reality View - conditional MeanFlow.mp4](</mnt/c/users/user/documents/docs/ADAS/Reality View - conditional MeanFlow.mp4>) selected.
+
+### User
+
+ok so far so good already, i think next few days is working on running actual experiment on GPU then if possible on the company NPU. ...  → Report performance + computation https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/760217613/Tesla+FSD+v15+-+Presentation+Plan#Experiment-plan this is my newly added plan. This is so exciting
+
+### Assistant
+
+I like that the first milestone is something you can **show and measure on the GPU**, even if the NPU port takes longer. Your plan has a clear order: reproduce a published novel-view synthesis + MeanFlow example, try the six-camera nuScenes data you used for SSR, then take the working model to the company NPU if feasible. [Experiment plan](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/760217613/Tesla+FSD+v15+-+Presentation+Plan#Experiment-plan)
+
+For the **first GPU run**, I’d aim for one slide with two things:
+
+- **A clip** showing the input footage beside the generated elevated view. Start with the model authors’ example so you have a working reference before adapting the six-camera input.
+- **A measurement row** with the GPU, resolution, precision, number of network calls (NFE), end-to-end latency per generated view or chunk, and peak GPU memory. If you report estimated FLOPs, label what the estimate covers.
+
+That gives you a concrete question for the NPU run: **can we generate the same view at the same resolution and quality, and how does the latency change?** Keeping that first GPU clip as the reference will make the comparison much easier to explain.
+
+### User
+
+i have my local laptop here with the GPU. Can you create under code/ folder a new repo? using my LuThanhThien accoount doing researching on firt 1? a model that with mean-flow and novel view syunthesis no need autonomous driving yet running some real GPU exerpiment for inference for me generate actual outputs. remember only inference no trainig or evaluation. u can search on many appraoch as possible, first do the research first list out what are possible to run on my GPU. remember should better novel view synthesis and flow-matching, if there is a mean-flow is better.the research paper should be high ranked, or at least reprooductable with good quality. u can name this repo whatever u want, make it public and push to my git account periodically when do this task. u can take like 3-4 hours with this laptop as muych as u can
+
+### User
+
+oh at first make a history of our chat so farr put in docs and pushso tomorrow i can chat with another agent
