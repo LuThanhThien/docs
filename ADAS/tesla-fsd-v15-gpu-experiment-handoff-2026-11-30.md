@@ -151,3 +151,19 @@ i have my local laptop here with the GPU. Can you create under code/ folder a ne
 ### User
 
 oh at first make a history of our chat so farr put in docs and pushso tomorrow i can chat with another agent
+
+## Laptop inference handoff
+
+The public experiment repository is [LuThanhThien/novel-view-flow-lab](https://github.com/LuThanhThien/novel-view-flow-lab). Its README has the environment and commands for a fresh machine. The laptop checkout is at `/mnt/c/users/user/documents/code/novel-view-flow-lab`.
+
+The follow-up requests were to make runs reproducible, keep full videos local, publish short GIFs, and finish a general novel-view example before trying an elevated driving view. For driving, prioritize MeanFlow or flow matching and use nuScenes or a comparable calibrated driving dataset. The user also asked for periodic updates in the chat and canceled the request to open a Windows player.
+
+| Completed local inference | Where to pick up |
+| --- | --- |
+| FlashRender Stage 2, a coffee-cup orbit, 17 frames and four model calls | [GIF and run record](https://github.com/LuThanhThien/novel-view-flow-lab/tree/main/results/coffee-orbit) |
+| FlashRender final Stage 3, an elevated camera on PandaSet, 17 frames and four model calls | [GIF and run record](https://github.com/LuThanhThien/novel-view-flow-lab/tree/main/results/pandaset-elevated) |
+| FlashRender final Stage 3, a cat portrait orbit, 25 frames and four model calls | [GIF and run record](https://github.com/LuThanhThien/novel-view-flow-lab/tree/main/results/cat-orbit) |
+
+All three MP4s are under the experiment checkout at `work/<experiment>/generated.mp4`. Each run used the 4 GiB RTX 3050 Laptop GPU. On the driving clip, the left panel is the recorded front-camera footage, and the right panel is the generated target. The prescribed trajectory ends 3 m above the source camera, 2 m behind it and pitched down 20°. The angle is a camera command. PandaSet supplies no simultaneous recording from this virtual viewpoint.
+
+The closest driving-specific public paper found is StreetNVS. It uses flow matching, surround cameras and sparse LiDAR. The authors release a Waymo bird’s-eye preset and recommend at least 64 GB VRAM for their 81-frame example. The experiment README tracks the status of adapting the released model to PandaSet. [Paper](https://arxiv.org/html/2606.01590v2) · [Authors’ code](https://github.com/StreetNVS/StreetNVS)
