@@ -20,7 +20,7 @@ pull latest docs to see my today chat with another agent
 
 ### Assistant
 
-Pulled `main` to `c200592` and read the [November 30 handoff](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-conversation-2026-11-30.md). Your local edits are intact.
+Pulled `main` to `c200592` and read the [November 30 handoff](tesla-fsd-v15-conversation-2026-11-30.md). Your local edits are intact.
 
 Today you finished the **v14 versus v15 display comparison** and the **Flow Matching introduction** in Confluence. You also collected two presentation clips: Reality View in traffic and an independent demo of a generated elevated viewpoint.
 

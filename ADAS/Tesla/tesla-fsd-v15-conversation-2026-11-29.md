@@ -260,7 +260,7 @@ give me in markdown file so i can copy
 
 #### Assistant
 
-[Open the Markdown file to copy the presentation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md). The table includes clickable readings for each research session, hourly work blocks, and bulleted finish criteria.
+[Open the Markdown file to copy the presentation plan](tesla-fsd-v15-presentation-plan.md). The table includes clickable readings for each research session, hourly work blocks, and bulleted finish criteria.
 
 #### User
 
@@ -272,7 +272,7 @@ marketing officer
 
 #### Assistant
 
-I updated the [presentation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md) to include the **Chief Marketing Officer (CMO)** alongside the CSO and engineers. The opening demo now answers the CMO’s question: **What benefit can we show a driver and describe accurately?** The rehearsal also covers how to explain Tesla’s 25× intervention claim if someone asks about crash reduction.
+I updated the [presentation plan](tesla-fsd-v15-presentation-plan.md) to include the **Chief Marketing Officer (CMO)** alongside the CSO and engineers. The opening demo now answers the CMO’s question: **What benefit can we show a driver and describe accurately?** The rehearsal also covers how to explain Tesla’s 25× intervention claim if someone asks about crash reduction.
 
 #### User
 
@@ -280,7 +280,7 @@ since there are many things in this i dont have background, i think it's also go
 
 #### Assistant
 
-Yes. I’d spend **45 minutes researching v14 and three minutes presenting it**. I chose **v14.2.1** because its release notes give you a concrete example for the CSO and CMO and a starting point for the engineers. I added the comparison to your [Markdown preparation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md) within the existing 14.5-hour budget.
+Yes. I’d spend **45 minutes researching v14 and three minutes presenting it**. I chose **v14.2.1** because its release notes give you a concrete example for the CSO and CMO and a starting point for the engineers. I added the comparison to your [Markdown preparation plan](tesla-fsd-v15-presentation-plan.md) within the existing 14.5-hour budget.
 
 **Start with parking.** In v14.2.1, a driver could choose where to arrive, such as curbside or in a parking lot. In v15.0.1, Tesla says parking selection also draws on the driver’s parking history. That gives the room a familiar example of what changed before you introduce Reality View. Then show the overhead-view demo and ask, *“Where does this picture come from?”* [v14.2.1 release notes](https://www.notateslaapp.com/software-updates/version/2025.38.9.6/release-notes) · [v15.0.1 release notes](https://www.notateslaapp.com/software-updates/version/2026.38.6.11/release-notes)
 
@@ -325,7 +325,7 @@ no i think it'll be 10 mins is enough, then 20-30 mins on tech then QnA. i plan 
 | **35–40 min** | **Q&A.** Take the first questions. |
 | **40–60 min** | **Buffer.** Available for interruptions, a slower delivery, or more questions. |
 
-Your rehearsal checkpoint is simple: **start the architecture slide by minute 10 and invite questions by minute 35.** I updated the [Markdown presentation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md) with this timing.
+Your rehearsal checkpoint is simple: **start the architecture slide by minute 10 and invite questions by minute 35.** I updated the [Markdown presentation plan](tesla-fsd-v15-presentation-plan.md) with this timing.
 
 #### User
 
@@ -350,7 +350,7 @@ That sequence gives your technical section a concrete thread: **What occupies th
 
 **For your v14 comparison, there’s also a better technical source than the feature list.** In the *AI & Software* section of its Q1 2026 update, Tesla describes three changes in **v14.3**: improving the vision encoder for low visibility, upgrading reinforcement learning for unusual driving situations, and changing the compiler and runtime. Tesla reports **up to 20% lower inference latency**. That gives your engineers an example from a shipped release. Keep it distinct from the **proposed 35% reduction in v15 visualization latency**: the figures concern different workloads. [Tesla Q1 2026 update](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf?pubDate=20260422) · [v15 latency proposal](https://teapawt.net/elonmusk/status/2124458557525397780)
 
-For the **25-minute technical talk**, I’d prioritize **Tesla architecture → MeanFlow → streaming latency**. Use the caching papers and profiling guides for deeper Q&A. I updated Friday’s architecture block, Saturday’s MeanFlow reading, and Sunday’s scheduling block accordingly. [Updated Markdown presentation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md)
+For the **25-minute technical talk**, I’d prioritize **Tesla architecture → MeanFlow → streaming latency**. Use the caching papers and profiling guides for deeper Q&A. I updated Friday’s architecture block, Saturday’s MeanFlow reading, and Sunday’s scheduling block accordingly. [Updated Markdown presentation plan](tesla-fsd-v15-presentation-plan.md)
 
 #### User
 
@@ -367,7 +367,7 @@ Yes. **Finish the reading by Sunday, Nov 29 at noon KST.** By then, aim to have 
 | **Wed, Dec 2** | 1.5 h | Do the final run, export the PDF, and test the demo offline. |
 | **Thu, Dec 3** | 30 min | Check the projector, demo playback, and diagram readability from the back row. |
 
-I moved the last Monday reading into Sunday and updated the [Markdown preparation plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md).
+I moved the last Monday reading into Sunday and updated the [Markdown preparation plan](tesla-fsd-v15-presentation-plan.md).
 
 #### User
 
@@ -391,7 +391,7 @@ I’ve reserved **Sunday, Nov 29, 13:00–14:30 KST** for a **90-minute experime
 
 The experiment answers a question your audience can understand immediately: **Can two displays both run at 36 fps while one shows older information?** Hold playback fixed and change only when each simulated chunk samples its input. That gives you a result you can explain from your own work. Label the figure **“Illustrative laptop simulation”** so the audience knows where the timing assumptions came from.
 
-[Updated Markdown plan with reading links and the 90-minute experiment breakdown](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md)
+[Updated Markdown plan with reading links and the 90-minute experiment breakdown](tesla-fsd-v15-presentation-plan.md)
 
 #### User
 
@@ -399,7 +399,7 @@ have u update the markdown yet?
 
 #### Assistant
 
-Yes. I verified the [updated Markdown plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:18). It schedules **4 hours each on Saturday and Sunday**, including your **Sunday laptop experiment from 13:00–14:30 KST**. Research wraps at **15:00 Sunday**, and slide preparation starts Monday.
+Yes. I verified the [updated Markdown plan](tesla-fsd-v15-presentation-plan.md#L18). It schedules **4 hours each on Saturday and Sunday**, including your **Sunday laptop experiment from 13:00–14:30 KST**. Research wraps at **15:00 Sunday**, and slide preparation starts Monday.
 
 #### User
 
@@ -407,7 +407,7 @@ i think not, it's still having only 2 hours sessions
 
 #### Assistant
 
-I added a [weekend summary at the top of the local Markdown file](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:7) and verified that the detailed rows add up to **4 hours each day**.
+I added a [weekend summary at the top of the local Markdown file](tesla-fsd-v15-presentation-plan.md#L7) and verified that the detailed rows add up to **4 hours each day**.
 
 | Date | 10:00–12:00 KST | 13:00–15:00 KST | Total |
 |---|---|---|---:|
@@ -426,7 +426,7 @@ prepare and wrap upp..
 
 #### Assistant
 
-I reorganized the [Markdown plan](/mnt/c/Users/USER/Documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md) into three sections. Each section has its readings, work bullets, and finish criteria together.
+I reorganized the [Markdown plan](tesla-fsd-v15-presentation-plan.md) into three sections. Each section has its readings, work bullets, and finish criteria together.
 
 | Section | Hours | Deadline | Finish criteria |
 |---|---:|---|---|
@@ -650,7 +650,7 @@ Musk describes recent **Universal Vision Encoder (UVE) features** feeding two do
 
 The second list mostly answers **“How else could someone produce a similar view?”** StreetCrafter and Generative Camera Dolly address viewpoint control. DrivingForward and Instant NuRec construct explicit 3D scenes. DriveDreamer4D uses generated views to improve reconstruction. NVIDIA’s OmniDreams and Cosmos-Dreams target driving simulation. **DashSplat is the most concrete comparison for your audience**: its author used six cameras from his own Model 3 to produce a similar-looking chase view, and documents the pipeline and its limitations. That makes it a good example of why seeing the output alone cannot identify the architecture behind it. [StreetCrafter](https://zju3dv.github.io/street_crafter/) · [Camera Dolly](https://gcd.cs.columbia.edu/) · [DrivingForward](https://github.com/fangzhou2000/DrivingForward) · [Instant NuRec](https://arxiv.org/abs/2607.14203) · [DriveDreamer4D](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_DriveDreamer4D_World_Models_Are_Effective_Data_Machines_for_4D_Driving_CVPR_2025_paper.html) · [OmniDreams](https://research.nvidia.com/labs/sil/projects/omnidreams-blog/index.html) · [Cosmos-Dreams](https://developer.nvidia.com/drive/downloads) · [DashSplat](https://github.com/R44VC0RP/dashsplat)
 
-**For your 25 technical minutes, I’d prioritize Musk’s v15 description → Elluswamy’s ICCV section 2 → MeanFlow → your laptop timing result.** That gives you four things you can attribute precisely: what Tesla says it shipped, what Tesla previously demonstrated, what the academic method establishes, and what you measured in your simulation. I added the source-by-source mapping to the [Markdown presentation plan](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:27).
+**For your 25 technical minutes, I’d prioritize Musk’s v15 description → Elluswamy’s ICCV section 2 → MeanFlow → your laptop timing result.** That gives you four things you can attribute precisely: what Tesla says it shipped, what Tesla previously demonstrated, what the academic method establishes, and what you measured in your simulation. I added the source-by-source mapping to the [Markdown presentation plan](tesla-fsd-v15-presentation-plan.md#L27).
 
 #### User
 
@@ -659,7 +659,7 @@ can you list out section: more to read including what chat gpt give me Cosmos-Dr
 
 #### Assistant
 
-Added [More to read](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:27) directly below Section 2’s technical research table. It includes all eight projects with links and a short reading focus for each.
+Added [More to read](tesla-fsd-v15-presentation-plan.md#L27) directly below Section 2’s technical research table. It includes all eight projects with links and a short reading focus for each.
 
 **DashSplat** comes first as the closest visual comparison. **OmniDreams** and **Cosmos-Dreams** are identified as driving simulation projects. All eight are marked as optional background, with their use in Tesla’s v15 visualizer unverified.
 
@@ -671,8 +671,8 @@ great, from this can you show me where is the history of this converstation? i n
 
 For your remote agent, upload these two files together:
 
-- [Conversation history](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-conversation.md) — a Markdown export of your 23 messages and 20 final replies through the “More to read” update.
-- [Current presentation plan](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md) — the agreed schedule, reading list, experiment, and talk outline.
+- [Conversation history](tesla-fsd-v15-conversation.md) — a Markdown export of your 23 messages and 20 final replies through the “More to read” update.
+- [Current presentation plan](tesla-fsd-v15-presentation-plan.md) — the agreed schedule, reading list, experiment, and talk outline.
 
 You can start the remote agent with: **“Use the presentation plan as the current version. Consult the conversation history for the reasoning behind decisions and my audience preferences.”**
 
@@ -1551,7 +1551,7 @@ i found https://arxiv.org/html/2606.03159v3, is this related to this one? has it
 
 #### Assistant
 
-Yes. **That’s the full NVIDIA OmniDreams paper.** I checked your [Confluence plan](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/760217613/Tesla+FSD+v15+-+Presentation+Plan) and [local Markdown plan](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:37). Both already list **OmniDreams** through the [NVIDIA research overview](https://research.nvidia.com/labs/sil/projects/omnidreams-blog/index.html). The Confluence entry is under **Third-party sources**. Your exact arXiv link is new.
+Yes. **That’s the full NVIDIA OmniDreams paper.** I checked your [Confluence plan](https://bos-semi.atlassian.net/wiki/spaces/~712020787c4a9996e44f6c9a67bab1fcdb48ac/pages/760217613/Tesla+FSD+v15+-+Presentation+Plan) and [local Markdown plan](tesla-fsd-v15-presentation-plan.md#L37). Both already list **OmniDreams** through the [NVIDIA research overview](https://research.nvidia.com/labs/sil/projects/omnidreams-blog/index.html). The Confluence entry is under **Third-party sources**. Your exact arXiv link is new.
 
 It’s directly relevant to **Tesla’s closed-loop world simulator** as an independent implementation. **Figure 1** shows the loop explicitly: the driving policy issues an action → NVIDIA’s **AlpaSim** updates the simulated state → **OmniDreams** generates the next camera frames → the policy receives those frames and acts again. This illustrates the concept in Tesla’s diagram without implying Tesla uses NVIDIA’s model. [OmniDreams full paper](https://arxiv.org/html/2606.03159v3)
 
@@ -1563,7 +1563,7 @@ mentioned https://www.youtube.com/watch?v=uPXoJm-L3YY&t=31559s link with short n
 
 #### Assistant
 
-Added [Patrick Cho — Tesla world models (CoRL 2026)](https://www.youtube.com/watch?v=uPXoJm-L3YY&t=31559s) directly below Tesla’s CVPR keynote in the [Confluence reading list](https://bos-semi.atlassian.net/wiki/x/DQBQLQ) and the [Markdown plan](/mnt/c/users/user/documents/docs/ADAS/tesla-fsd-v15-presentation-plan.md:22). The link starts at **8:45:59** for Cho’s talk on closed-loop evaluation.
+Added [Patrick Cho — Tesla world models (CoRL 2026)](https://www.youtube.com/watch?v=uPXoJm-L3YY&t=31559s) directly below Tesla’s CVPR keynote in the [Confluence reading list](https://bos-semi.atlassian.net/wiki/x/DQBQLQ) and the [Markdown plan](tesla-fsd-v15-presentation-plan.md#L22). The link starts at **8:45:59** for Cho’s talk on closed-loop evaluation.
 
 I also updated the Confluence keynote link to start at **06:35** and clarified that Ashok Elluswamy revisits material from his earlier ICCV 2025 article.
 
