@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Neural Net Open-Loop Evaluation</title>
+  <desc id="desc">Recorded driving data supplies the state (t), represented by observation history, to a driving policy and the recorded action directly to a comparison. Predicted and recorded actions at time t are compared. Subsequent observations come from the recording.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#151515"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="white"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#111">
+    <text x="62" y="108" font-size="54" font-weight="bold" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round">Neural Net Open-Loop Evaluation</text>
+    <g fill="#d5d5d5">
+      <rect x="34" y="302" width="150" height="70" rx="13"/>
+      <rect x="314" y="177" width="160" height="320" rx="16"/>
+      <rect x="902" y="299" width="157" height="76" rx="13"/>
+    </g>
+    <path d="M555 237 L682 268 V408 L555 439 Z" fill="#337ab7"/>
+    <g fill="none" stroke="#151515" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M184 337 H309"/>
+      <path d="M474 337 H549"/>
+      <path d="M682 337 H896"/>
+      <path d="M109 372 V522 H981 V381"/>
+      <path d="M1059 337 H1145"/>
+    </g>
+    <g text-anchor="middle" font-size="19">
+      <text x="109" y="331">Recorded</text><text x="109" y="356">Driving Data</text>
+      <text x="247" y="321">State (t)</text>
+      <g font-size="15" fill="#444">
+        <text x="394" y="233">Camera videos</text>
+        <text x="394" y="296">Navigation maps</text>
+        <text x="394" y="356">Vehicle kinematics</text>
+        <text x="394" y="415">Audio</text>
+        <text x="394" y="476">…</text>
+      </g>
+      <text x="615" y="334" font-size="26" font-weight="bold">Policy</text><text x="615" y="364" font-size="26" font-weight="bold">NN</text>
+      <text x="792" y="321">Predicted action (t)</text>
+      <text x="981" y="331">Compare</text><text x="981" y="356">actions</text>
+      <text x="555" y="507">Action (t)</text>
+      <text x="1105" y="320">Loss (t)</text>
+    </g>
+    <text x="62" y="610" font-size="21">At the next step, state (t+1) comes from the recorded driving data.</text>
+  </g>
+</svg>
